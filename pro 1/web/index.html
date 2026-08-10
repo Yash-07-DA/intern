@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Modal AI Reasoning Assistant | Visual & Contextual Intelligence</title>
+    <meta name="description" content="Advanced Multi-Modal AI Assistant capable of reasoning over text and image inputs with evidence validation, visual feature extraction, and ambiguity resolution.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Header Bar -->
+        <header class="app-header">
+            <div class="brand-title">
+                <div class="logo-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="app-heading">AURA Multi-Modal Reasoning Engine</h1>
+                    <p class="subtitle">Contextual Vision-Text Intelligence & Evidence Validation</p>
+                </div>
+            </div>
+
+            <!-- Preset Scenarios -->
+            <div class="scenario-selector">
+                <span class="label">Scenario Presets:</span>
+                <button class="scenario-btn active" data-scenario="medical" id="btn-scenario-medical">
+                    🩺 Medical X-Ray
+                </button>
+                <button class="scenario-btn" data-scenario="blueprint" id="btn-scenario-blueprint">
+                    📐 Architecture Blueprint
+                </button>
+                <button class="scenario-btn" data-scenario="financial" id="btn-scenario-financial">
+                    📊 Financial Chart
+                </button>
+                <button class="scenario-btn" data-scenario="invoice" id="btn-scenario-invoice">
+                    🧾 Commercial Invoice
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="status-text">Engine Online</span>
+                </div>
+                <button class="icon-btn" id="clear-context-btn" title="Clear Conversation Context">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    <span>Reset Context</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            <!-- Left Workspace: Visual Canvas & Bounding Box Inspector -->
+            <section class="visual-section glass-panel">
+                <div class="panel-header">
+                    <h2><span class="icon">👁️</span> Visual Canvas & Bounding Box Inspector</h2>
+                    <div class="canvas-controls">
+                        <label class="toggle-control">
+                            <input type="checkbox" id="toggle-boxes-cb" checked>
+                            <span>Bounding Boxes</span>
+                        </label>
+                        <label class="toggle-control">
+                            <input type="checkbox" id="toggle-ocr-cb" checked>
+                            <span>OCR Text</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dropzone / Image Viewport -->
+                <div class="visual-viewport" id="visual-viewport">
+                    <div class="canvas-wrapper" id="canvas-wrapper">
+                        <img id="main-visual-img" src="assets/medical_xray.jpg" alt="Visual Content Under Analysis">
+                        <div class="overlay-layer" id="overlay-layer"></div>
+                    </div>
+
+                    <div class="dropzone-prompt" id="dropzone-prompt" style="display: none;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        <p>Drag & drop visual media here or <label for="image-file-input" class="browse-link">browse files</label></p>
+                        <span class="file-hint">Supports PNG, JPG, WEBP formats</span>
+                    </div>
+                </div>
+
+                <!-- Image Metadata Bar -->
+                <div class="image-meta-bar" id="image-meta-bar">
+                    <div class="meta-item">
+                        <span class="meta-label">Domain:</span>
+                        <span class="meta-value highlight" id="meta-domain">Medical Diagnostic Imaging</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Resolution:</span>
+                        <span class="meta-value" id="meta-res">1024 x 768 px</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Entities Found:</span>
+                        <span class="meta-value badge" id="meta-entities-count">4 Objects / 3 OCR</span>
+                    </div>
+                    <div class="meta-item colors-palette" id="meta-colors"></div>
+                </div>
+            </section>
+
+            <!-- Right Workspace: Multi-Turn Conversation & Reasoning Feed -->
+            <section class="chat-section glass-panel">
+                <div class="panel-header">
+                    <h2><span class="icon">💬</span> Multi-Modal Reasoning Feed</h2>
+                    <div class="feed-stats">
+                        <span id="turn-counter" class="badge">Turn 1</span>
+                    </div>
+                </div>
+
+                <!-- Chat Feed List -->
+                <div class="chat-feed" id="chat-feed">
+                    <!-- Messages will be populated dynamically -->
+                </div>
+
+                <!-- Ambiguity Alert Banner -->
+                <div class="ambiguity-banner" id="ambiguity-banner" style="display: none;">
+                    <div class="banner-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Ambiguity Detected — Select a clarification option:</span>
+                    </div>
+                    <div class="clarification-chips" id="clarification-chips">
+                        <!-- Chips inserted dynamically -->
+                    </div>
+                </div>
+
+                <!-- Input Box Bar -->
+                <div class="chat-input-container">
+                    <form id="chat-form">
+                        <div class="attached-file-preview" id="file-preview-strip" style="display: none;">
+                            <img id="preview-thumb" src="" alt="Thumbnail">
+                            <span id="preview-filename">image.jpg</span>
+                            <button type="button" id="remove-file-btn">&times;</button>
+                        </div>
+
+                        <div class="input-row">
+                            <label for="image-file-input" class="attach-btn" title="Upload Image Input">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                            </label>
+                            <input type="file" id="image-file-input" accept="image/*" style="display: none;">
+
+                            <input type="text" id="user-text-input" placeholder="Ask a question about the visual media or type a reasoning prompt..." autocomplete="off">
+
+                            <button type="submit" id="send-btn" class="send-btn">
+                                <span>Analyze & Reason</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

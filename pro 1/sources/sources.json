@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+      "title": "Wikipedia: Artificial Intelligence",
+      "type": "web",
+      "enabled": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Machine_learning",
+      "title": "Wikipedia: Machine Learning",
+      "type": "web",
+      "enabled": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Natural_language_processing",
+      "title": "Wikipedia: Natural Language Processing",
+      "type": "web",
+      "enabled": true
+    }
+  ]
+}
